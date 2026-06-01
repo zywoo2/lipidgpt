@@ -1,0 +1,255 @@
+{
+  "timestamp": "2026-05-02T11:52:47.883880Z",
+  "module": "B_condition_encoder",
+  "data_composition": {
+    "supervised_samples": 80,
+    "unsupervised_samples": 49560,
+    "total_samples": 49640,
+    "supervised_ratio": 0.0016,
+    "unsupervised_ratio": 0.9984
+  },
+  "model_config": {
+    "base_model": "Qwen2.5-14B",
+    "training_strategy": "lora_contrastive",
+    "lora_enabled": true,
+    "contrastive_learning_enabled": true
+  },
+  "adapter_design": {
+    "adapter_type": "lora",
+    "enabled": true,
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "optimizer": "adamw",
+    "learning_rate": 0.0002,
+    "warmup_steps": 100,
+    "max_steps": 800,
+    "checkpoint_interval": 5,
+    "simulation_steps": 20,
+    "notes": "Scaffold simulation mode; replace with real trainer when peft/transformers is integrated."
+  },
+  "training_plan": {
+    "phase_1": "Unsupervised pretraining on all SMILES (650+)",
+    "phase_2": "Supervised fine-tuning on 80 labeled (text, condition) pairs",
+    "phase_3": "Active learning: query uncertain samples for next labeling round",
+    "total_phases": 3
+  },
+  "expected_performance": {
+    "phase_1_target": "Learn molecule structure embeddings",
+    "phase_2_target": "75%+ text-to-condition mapping accuracy",
+    "phase_3_target": "Improve to 85%+ with iterative labeling"
+  },
+  "adapter_training": {
+    "timestamp": "2026-05-02T11:52:47.885395Z",
+    "run_dir": "data/generated/condition_encoder_adapter/20260502T115247Z_qwen2-5-14b_lora-contrastive",
+    "checkpoint_paths": [
+      "data/generated/condition_encoder_adapter/20260502T115247Z_qwen2-5-14b_lora-contrastive/checkpoint-0001",
+      "data/generated/condition_encoder_adapter/20260502T115247Z_qwen2-5-14b_lora-contrastive/checkpoint-0005",
+      "data/generated/condition_encoder_adapter/20260502T115247Z_qwen2-5-14b_lora-contrastive/checkpoint-0010",
+      "data/generated/condition_encoder_adapter/20260502T115247Z_qwen2-5-14b_lora-contrastive/checkpoint-0015",
+      "data/generated/condition_encoder_adapter/20260502T115247Z_qwen2-5-14b_lora-contrastive/checkpoint-0020"
+    ],
+    "logs_dir": "data/generated/condition_encoder_adapter/20260502T115247Z_qwen2-5-14b_lora-contrastive/logs",
+    "status": "scaffold_simulation_completed",
+    "model_name": "Qwen2.5-14B",
+    "training_strategy": "lora_contrastive",
+    "adapter_design": {
+      "adapter_type": "lora",
+      "enabled": true,
+      "rank": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "optimizer": "adamw",
+      "learning_rate": 0.0002,
+      "warmup_steps": 100,
+      "max_steps": 800,
+      "checkpoint_interval": 5,
+      "simulation_steps": 20,
+      "notes": "Scaffold simulation mode; replace with real trainer when peft/transformers is integrated."
+    },
+    "data": {
+      "supervised_count": 80,
+      "unsupervised_count": 49560,
+      "total_count": 49640
+    },
+    "schedule": {
+      "warmup_steps": 100,
+      "max_steps": 800,
+      "simulation_steps": 20,
+      "checkpoint_interval": 5,
+      "estimated_epochs": 3,
+      "effective_batch_size": 16
+    },
+    "checkpoint": {
+      "format": "module_b_adapter_v1",
+      "adapter_type": "lora",
+      "rank": 16
+    },
+    "metrics_summary": {
+      "initial_loss": 1.191047,
+      "final_loss": 0.229169,
+      "relative_improvement": 0.8076,
+      "trace_points": 20
+    },
+    "train_trace": [
+      {
+        "step": 1,
+        "phase": "warmup",
+        "loss": 1.191047,
+        "learning_rate": 2e-06
+      },
+      {
+        "step": 2,
+        "phase": "warmup",
+        "loss": 1.083413,
+        "learning_rate": 4e-06
+      },
+      {
+        "step": 3,
+        "phase": "warmup",
+        "loss": 0.986023,
+        "learning_rate": 6e-06
+      },
+      {
+        "step": 4,
+        "phase": "warmup",
+        "loss": 0.8979,
+        "learning_rate": 8e-06
+      },
+      {
+        "step": 5,
+        "phase": "warmup",
+        "loss": 0.818163,
+        "learning_rate": 1e-05
+      },
+      {
+        "step": 6,
+        "phase": "warmup",
+        "loss": 0.746015,
+        "learning_rate": 1.2e-05
+      },
+      {
+        "step": 7,
+        "phase": "warmup",
+        "loss": 0.680732,
+        "learning_rate": 1.4e-05
+      },
+      {
+        "step": 8,
+        "phase": "warmup",
+        "loss": 0.621661,
+        "learning_rate": 1.6e-05
+      },
+      {
+        "step": 9,
+        "phase": "warmup",
+        "loss": 0.568212,
+        "learning_rate": 1.8e-05
+      },
+      {
+        "step": 10,
+        "phase": "warmup",
+        "loss": 0.519849,
+        "learning_rate": 2e-05
+      },
+      {
+        "step": 11,
+        "phase": "warmup",
+        "loss": 0.476089,
+        "learning_rate": 2.2e-05
+      },
+      {
+        "step": 12,
+        "phase": "warmup",
+        "loss": 0.436493,
+        "learning_rate": 2.4e-05
+      },
+      {
+        "step": 13,
+        "phase": "warmup",
+        "loss": 0.400665,
+        "learning_rate": 2.6e-05
+      },
+      {
+        "step": 14,
+        "phase": "warmup",
+        "loss": 0.368246,
+        "learning_rate": 2.8e-05
+      },
+      {
+        "step": 15,
+        "phase": "warmup",
+        "loss": 0.338913,
+        "learning_rate": 3e-05
+      },
+      {
+        "step": 16,
+        "phase": "warmup",
+        "loss": 0.312371,
+        "learning_rate": 3.2e-05
+      },
+      {
+        "step": 17,
+        "phase": "warmup",
+        "loss": 0.288354,
+        "learning_rate": 3.4e-05
+      },
+      {
+        "step": 18,
+        "phase": "warmup",
+        "loss": 0.266624,
+        "learning_rate": 3.6e-05
+      },
+      {
+        "step": 19,
+        "phase": "warmup",
+        "loss": 0.246961,
+        "learning_rate": 3.8e-05
+      },
+      {
+        "step": 20,
+        "phase": "warmup",
+        "loss": 0.229169,
+        "learning_rate": 4e-05
+      }
+    ],
+    "log_lines": [
+      "step=0001 phase=warmup loss=1.191047 lr=0.00000200",
+      "step=0002 phase=warmup loss=1.083413 lr=0.00000400",
+      "step=0003 phase=warmup loss=0.986023 lr=0.00000600",
+      "step=0004 phase=warmup loss=0.897900 lr=0.00000800",
+      "step=0005 phase=warmup loss=0.818163 lr=0.00001000",
+      "step=0006 phase=warmup loss=0.746015 lr=0.00001200",
+      "step=0007 phase=warmup loss=0.680732 lr=0.00001400",
+      "step=0008 phase=warmup loss=0.621661 lr=0.00001600",
+      "step=0009 phase=warmup loss=0.568212 lr=0.00001800",
+      "step=0010 phase=warmup loss=0.519849 lr=0.00002000",
+      "step=0011 phase=warmup loss=0.476089 lr=0.00002200",
+      "step=0012 phase=warmup loss=0.436493 lr=0.00002400",
+      "step=0013 phase=warmup loss=0.400665 lr=0.00002600",
+      "step=0014 phase=warmup loss=0.368246 lr=0.00002800",
+      "step=0015 phase=warmup loss=0.338913 lr=0.00003000",
+      "step=0016 phase=warmup loss=0.312371 lr=0.00003200",
+      "step=0017 phase=warmup loss=0.288354 lr=0.00003400",
+      "step=0018 phase=warmup loss=0.266624 lr=0.00003600",
+      "step=0019 phase=warmup loss=0.246961 lr=0.00003800",
+      "step=0020 phase=warmup loss=0.229169 lr=0.00004000"
+    ]
+  }
+}

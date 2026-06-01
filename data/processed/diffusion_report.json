@@ -1,0 +1,98 @@
+{
+  "timestamp": "2026-05-24T11:00:50.193804Z",
+  "module": "C_diffusion_generator",
+  "input": {
+    "processed_smiles": 49560
+  },
+  "config": {
+    "target_candidates": 120,
+    "max_sequence_length": 96,
+    "diffusion_steps": 20,
+    "beta_start": 0.02,
+    "beta_end": 0.25,
+    "seed": 42,
+    "mode": "conditioned_fragment_scaffold",
+    "real_training": false,
+    "num_epochs": null,
+    "batch_size": null,
+    "device": null,
+    "condition": {
+      "enabled": true,
+      "strategy": "aggregate",
+      "cfg_scale": 1.5,
+      "quality_threshold": 0.35,
+      "supervised_data_path": "data/labeled/text_condition_pairs.jsonl"
+    }
+  },
+  "output": {
+    "generated_candidates": 120,
+    "unique_candidates": 120,
+    "mean_novelty_score": 0.8667,
+    "mean_condition_score": 0.2291,
+    "mean_quality_score": 0.7202,
+    "mean_candidate_score": 0.4992,
+    "candidates_file": "data/generated/diffusion_candidates.csv"
+  },
+  "digress_metrics": {
+    "generated": 120,
+    "attempts": 128,
+    "unique_rate": 0.9375,
+    "beta_start": 0.02,
+    "beta_end": 0.25,
+    "diffusion_steps": 20,
+    "conditioned": true,
+    "cfg_scale": 1.5,
+    "quality_threshold": 0.35,
+    "rejected_low_quality": 6,
+    "mean_condition_score": 0.2291,
+    "mean_quality_score": 0.7202,
+    "mean_candidate_score": 0.4992,
+    "condition": {
+      "source": "data/labeled/text_condition_pairs.jsonl",
+      "strategy": "aggregate",
+      "sample_count": 120,
+      "target_tissue": [
+        "liver",
+        "spleen",
+        "tumor"
+      ],
+      "head_group": [
+        "ionizable_amine",
+        "dendrimer",
+        "imidazole"
+      ],
+      "linker": [
+        "ester",
+        "ether",
+        "amide"
+      ],
+      "tail_length": "C18",
+      "pka_range": [
+        6.5,
+        7.0
+      ],
+      "toxicity_max": 0.11982758620689654,
+      "transfection_efficiency_min": 0.6269736842105257,
+      "transfection_efficiency_target": 0.9891666666666663,
+      "preferred_motifs": [
+        "N",
+        "CN",
+        "CCN",
+        "NCCN",
+        "NC",
+        "n1",
+        "N1C=NC",
+        "C(=O)O",
+        "OC(=O)",
+        "COO",
+        "CO",
+        "COC",
+        "O",
+        "C(=O)N",
+        "NC(=O)",
+        "CON"
+      ],
+      "avoid_motifs": []
+    }
+  }
+}

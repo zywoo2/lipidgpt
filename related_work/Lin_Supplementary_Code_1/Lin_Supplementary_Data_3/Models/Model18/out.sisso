@@ -1,0 +1,189 @@
+****************************************************************
+  Sure Independence Screening and Sparsifying Operator (SISSO)  
+             Version SISSO.3.3, July, 2023.                
+****************************************************************
+
+Read in data from train.dat
+Read in data from SISSO.in
+Property type:     1
+Number of tasks:        1
+Descriptor dimension:        5
+Number of samples for the task(s):     90
+Restarts :  0
+Number of scalar features:       28
+Tier of the feature space:        2
+Maximal feature complexity (number of operators in a feature):        2
+Unit of input primary feature, each represented by a row vector: 
+    1.00    0.00    0.00    0.00    0.00    0.00
+    1.00    0.00    0.00    0.00    0.00    0.00
+    1.00    0.00    0.00    0.00    0.00    0.00
+    1.00    0.00    0.00    0.00    0.00    0.00
+    1.00    0.00    0.00    0.00    0.00    0.00
+    1.00    0.00    0.00    0.00    0.00    0.00
+    1.00    0.00    0.00    0.00    0.00    0.00
+    1.00    0.00    0.00    0.00    0.00    0.00
+    0.00    1.00    0.00    0.00    0.00    0.00
+    0.00    1.00    0.00    0.00    0.00    0.00
+    0.00    1.00    0.00    0.00    0.00    0.00
+    0.00    1.00    0.00    0.00    0.00    0.00
+    0.00    0.00    1.00    0.00    0.00    0.00
+    0.00    0.00    1.00    0.00    0.00    0.00
+    0.00    0.00    1.00    0.00    0.00    0.00
+    0.00    0.00    1.00    0.00    0.00    0.00
+    0.00    0.00    0.00    1.00    0.00    0.00
+    0.00    0.00    0.00    1.00    0.00    0.00
+    0.00    0.00    0.00    0.00    1.00    0.00
+    0.00    0.00    0.00    0.00    1.00    0.00
+    0.00    0.00    0.00    0.00    1.00    0.00
+    0.00    0.00    0.00    0.00    1.00    0.00
+    0.00    0.00    0.00    0.00    0.00    1.00
+    0.00    0.00    0.00    0.00    0.00    1.00
+    0.00    0.00    0.00    0.00    0.00    1.00
+    0.00    0.00    0.00    0.00    0.00    1.00
+    0.00    0.00    0.00    0.00    0.00    1.00
+    0.00    0.00    0.00    0.00    0.00    1.00
+The feature will be discarded if the minimum of the maximal abs. value in it <    0.10000E-01
+The faature will be discarded if the maximum of the maximal abs. value in it >     0.10000E+03
+Size of the SIS-selected (single) subspace :    100   100   100   100   100
+Operators for feature construction: (+)(-)(*)(/)(exp)(exp-)(^-1)(^2)(^3)(|-|) (+)(-)(*)(/)(exp)(exp-)(^-1)(^2)(^3)(|-|) 
+Method for sparse regression:  L0        
+Fitting intercept:      T
+Metric for model selection: RMSE
+Number of the top-ranked models to output:      100
+--------------------------------------------------------------------------------
+
+Dimension:   1
+-------------------
+Feature Construction (FC) starts ...
+Population Standard Deviation (SD) of the task 001:    0.85133
+Total number of features in the space phi00:             28
+Total number of features in the space phi01:           1166
+Total number of features in the space phi02:          72000
+Size of the SIS-selected subspace from phi02:        100
+Time (second) used for this FC:            0.53
+
+Descriptor Identification (DI) starts ...
+Total number of SIS-selected features from all dimensions:        100
+ 
+  1D descriptor: 
+     d001 = exp(-(X*AB))    feature_ID:000001
+
+  1D model(y=sum(ci*di)+c0): 
+     coeff.(ci)_task001:    -0.1214099221E+02
+             c0_task001:     0.5545284592E+01
+     RMSE,MaxAE_task001:     0.7959184250E+00    0.2094294621E+01
+
+     RMSE and MaxAE of the model:   0.795918  2.094295
+--------------------------------------------------------------------------------
+Time (second) used for this DI:            0.36
+
+Dimension:   2
+-------------------
+Feature Construction (FC) starts ...
+Total number of features in the space phi00:             28
+Total number of features in the space phi01:           1166
+Total number of features in the space phi02:          72000
+Size of the SIS-selected subspace from phi02:        100
+Time (second) used for this FC:            4.45
+
+Descriptor Identification (DI) starts ...
+Total number of SIS-selected features from all dimensions:        200
+ 
+  2D descriptor: 
+     d001 = exp(-(Y*AB))    feature_ID:000002
+     d002 = (L*(AD-AF))    feature_ID:000055
+
+  2D model(y=sum(ci*di)+c0): 
+     coeff.(ci)_task001:    -0.9548629834E+01    0.3169635235E+00
+             c0_task001:     0.5777466598E+01
+     RMSE,MaxAE_task001:     0.7413933211E+00    0.2156561374E+01
+
+     RMSE and MaxAE of the model:   0.741393  2.156561
+--------------------------------------------------------------------------------
+Time (second) used for this DI:            0.31
+
+Dimension:   3
+-------------------
+Feature Construction (FC) starts ...
+Total number of features in the space phi00:             28
+Total number of features in the space phi01:           1166
+Total number of features in the space phi02:          72000
+Size of the SIS-selected subspace from phi02:        100
+Time (second) used for this FC:            0.19
+
+Descriptor Identification (DI) starts ...
+Total number of SIS-selected features from all dimensions:        300
+ 
+  3D descriptor: 
+     d001 = exp(-(X*AB))    feature_ID:000001
+     d002 = (AD*(L*AE))    feature_ID:000077
+     d003 = (abs(F-K)-K)    feature_ID:000255
+
+  3D model(y=sum(ci*di)+c0): 
+     coeff.(ci)_task001:    -0.1467850370E+02    0.3452907148E+00    0.7912383064E+00
+             c0_task001:     0.5728190483E+01
+     RMSE,MaxAE_task001:     0.7005549048E+00    0.2009915633E+01
+
+     RMSE and MaxAE of the model:   0.700555  2.009916
+--------------------------------------------------------------------------------
+Time (second) used for this DI:            1.51
+
+Dimension:   4
+-------------------
+Feature Construction (FC) starts ...
+Total number of features in the space phi00:             28
+Total number of features in the space phi01:           1166
+Total number of features in the space phi02:          72000
+Size of the SIS-selected subspace from phi02:        100
+Time (second) used for this FC:            0.45
+
+Descriptor Identification (DI) starts ...
+Total number of SIS-selected features from all dimensions:        400
+ 
+  4D descriptor: 
+     d001 = (AC/(Y)^3)    feature_ID:000004
+     d002 = abs(F-(K-L))    feature_ID:000008
+     d003 = (N/abs(R-T))    feature_ID:000243
+     d004 = (abs(AB-AF)/AB)    feature_ID:000264
+
+  4D model(y=sum(ci*di)+c0): 
+     coeff.(ci)_task001:    -0.1061139760E+00    0.1306122049E+01   -0.4933575201E+01   -0.1592861731E+01
+             c0_task001:     0.6085732863E+01
+     RMSE,MaxAE_task001:     0.6518931786E+00    0.1699328887E+01
+
+     RMSE and MaxAE of the model:   0.651893  1.699329
+--------------------------------------------------------------------------------
+Time (second) used for this DI:           87.36
+
+Dimension:   5
+-------------------
+Feature Construction (FC) starts ...
+Total number of features in the space phi00:             28
+Total number of features in the space phi01:           1166
+Total number of features in the space phi02:          72000
+Size of the SIS-selected subspace from phi02:        100
+Time (second) used for this FC:            0.17
+
+Descriptor Identification (DI) starts ...
+Total number of SIS-selected features from all dimensions:        500
+ 
+Final model/descriptor !
+================================================================================
+  5D descriptor: 
+     d001 = ((V/AB)/Y)    feature_ID:000019
+     d002 = (S/exp(O))    feature_ID:000027
+     d003 = (Y/exp(Y))    feature_ID:000127
+     d004 = exp(-abs(AB-AF))    feature_ID:000157
+     d005 = (N/abs(R-T))    feature_ID:000243
+
+  5D model(y=sum(ci*di)+c0): 
+     coeff.(ci)_task001:    -0.7999959562E-01   -0.3189965765E-01    0.3507583603E+02    0.1256641313E+01   -0.5041051871E+01
+             c0_task001:    -0.5588335622E+01
+     RMSE,MaxAE_task001:     0.6074249731E+00    0.1809944799E+01
+
+     RMSE and MaxAE of the model:   0.607425  1.809945
+================================================================================
+Time (second) used for this DI:        28543.81
+Total time (second):        28642.91
+Have a nice day !    
+

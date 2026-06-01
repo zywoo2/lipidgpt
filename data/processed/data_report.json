@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-05-02T11:52:47.694259Z",
+  "raw_rows": 50599,
+  "processed_rows": 49560,
+  "source_breakdown": {
+    "lipidmaps": 49559,
+    "unknown": 1
+  },
+  "unique_heads": 11108,
+  "unique_linkers": 4,
+  "unique_tails": 31275,
+  "outputs": {
+    "processed": "data/processed/lipids_processed.csv",
+    "heads": "data/fragments/heads.csv",
+    "linkers": "data/fragments/linkers.csv",
+    "tails": "data/fragments/tails.csv"
+  }
+}

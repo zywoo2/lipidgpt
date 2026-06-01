@@ -1,0 +1,10 @@
+source_db,source_id,query,compound_name,smiles,isomeric_smiles,inchi_key,molecular_formula
+pubchem,122666768,ionizable lipid,Ionizable lipid-1,,,VBFYPCGDFUFVCZ-UHFFFAOYSA-N,C58H114N2O5
+pubchem,167299116,ionizable lipid,Ionizable lipid-2,,,VSDPYYIVZBMTMP-UHFFFAOYSA-N,C50H99NO7
+pubchem,9863888,ionizable lipid,Lipid peroxidation inhibitor 1,,,OFJJFTDZPRQPBY-UHFFFAOYSA-N,C24H32N2O
+pubchem,16218742,transfection,DOTAP Transfection Reagent,,,RSMRWWHFJMENJH-LQDDAWAPSA-M,C43H83NO8S
+pubchem,6375097,transfection,HIF-2a translation inhibitor,,,OOGAPDPPVHJYGJ-KPKJPENVSA-N,C9H9N3O4S2
+pubchem,44258702,transfection,Transilitin,,,WGIWCQHSJILTOY-UHFFFAOYSA-N,C16H12O7
+pubchem,9931706,transfection,NFAT Transcription Factor Regulator,,,XGCRLPUGFWHAGJ-UHFFFAOYSA-N,C17H10F6N4O2
+pubchem,70413,transfection,Transedon,,,QEPPAOXKZOTMPM-UHFFFAOYSA-N,C17H19ClN2OS
+pubchem,9911630,transfection,GLI1-mediated transcription inhibitor,,,UBHJFPVTEATUFS-UHFFFAOYSA-N,C24H23ClN4O3

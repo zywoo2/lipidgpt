@@ -1,0 +1,1 @@
+"""Diffusion generator module."""

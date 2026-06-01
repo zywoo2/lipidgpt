@@ -1,0 +1,23 @@
+#!/bin/bash
+
+# 文件名
+train_file="train.dat"
+test_file="test.dat"
+
+# 获取 train.dat 中从第二行到最后一行的行数
+total_lines=$(wc -l < "$train_file")
+data_lines=$((total_lines - 1))
+
+# 随机选择 10 个行号
+random_lines=$(shuf -i 2-$total_lines -n 10)
+
+echo "">"$test_file"
+# 将选中的行写入 test.dat 文件
+for line in $random_lines; do
+    sed -n "${line}p" "$train_file" >> "$test_file"
+done
+
+# 删除 train.dat 中的这 10 行
+for line in $random_lines; do
+    sed -i "${line}d" "$train_file"
+done

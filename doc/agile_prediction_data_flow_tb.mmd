@@ -1,0 +1,54 @@
+flowchart TB
+    %% AGILE prediction data schematic for PPT
+
+    subgraph S1[Data Sources]
+        A1[Candidate molecules CSV\ncombined_mol_SMILES / smiles]
+        A2[LLM or Diffusion generated CSV\nnew molecule candidates]
+        A3[Fine-tuned checkpoint\nckpt/finetuned_model/model.pth]
+    end
+
+    subgraph S2[Input Standardization]
+        B1[Read CSV and pick smiles column]
+        B2[If no smiles column\nwrite temp file outputs/generated/tmp_smiles.csv]
+    end
+
+    subgraph S3[Molecule Graph Construction]
+        C1[RDKit parse SMILES]
+        C2[Atom features\natomic number + chirality]
+        C3[Bond features\nbond type + bond direction]
+        C4[Build PyG Data object\nx + edge_index + edge_attr]
+    end
+
+    subgraph S4[AGILE Inference]
+        D1[Load AGILE finetune model]
+        D2[Move model to CPU/GPU]
+        D3[Forward pass per molecule]
+        D4[Get pred_score regression output]
+    end
+
+    subgraph S5[Prediction Outputs]
+        E1[outputs/scores/scores.csv]
+        E2[Columns: smiles, pred_score]
+        E3[Rank molecules and select Top-K]
+        E4[Downstream: synthesis / validation / optimization loop]
+    end
+
+    A1 --> B1
+    A2 --> B1
+    B1 --> B2
+    B2 --> C1
+    C1 --> C2
+    C1 --> C3
+    C2 --> C4
+    C3 --> C4
+    A3 --> D1
+    C4 --> D3
+    D1 --> D2 --> D3 --> D4 --> E1 --> E2 --> E3 --> E4
+
+    classDef src fill:#E8F3FF,stroke:#2E6FA3,stroke-width:1.2px,color:#0E2A3F
+    classDef proc fill:#EEF9F0,stroke:#2D7A46,stroke-width:1.2px,color:#143B22
+    classDef out fill:#FFF4E5,stroke:#B06A1F,stroke-width:1.2px,color:#4A2B08
+
+    class A1,A2,A3 src
+    class B1,B2,C1,C2,C3,C4,D1,D2,D3,D4 proc
+    class E1,E2,E3,E4 out

@@ -1,0 +1,111 @@
+project:
+  name: LipidGPT
+  seed: 42
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  fragments_dir: data/fragments
+  generated_dir: data/generated
+  bootstrap_public_sources: true
+  include_pubchem: true
+  chembl_limit_per_query: 20
+  pubchem_limit_per_query: 10
+  chembl_queries:
+    - ionizable lipid
+    - lipid nanoparticle
+    - mRNA delivery
+    - transfection
+    - endosomal escape
+
+pipeline:
+  run_data_pipeline: true
+  run_condition_encoder: true
+  run_diffusion_generator: true
+  run_validation: true
+  run_ranking: true
+  run_active_learning: true
+
+validation:
+  use_agile: true
+  use_md: true
+  md_mode: coarse_first
+
+ranking:
+  weight_agile: 0.4
+  weight_md: 0.3
+  weight_synth: 0.2
+  weight_novelty: 0.1
+
+# Semi-supervised mixed-data strategy (v0.2)
+semi_supervised:
+  enabled: true
+  unsupervised_fraction: 0.8
+  supervised_fraction: 0.2
+
+module_b_config:
+  # 预设：qwen3_5_4b（默认） / qwen3_5_9b
+  preset: "qwen3_5_4b"
+  model_name: "Qwen/Qwen3.5-4B"
+  training_strategy: "lora_contrastive"
+  adapter_training_enabled: true
+  supervised_data_path: "data/labeled/text_condition_pairs.jsonl"
+  unsupervised_data_path: "data/processed/lipids_processed.csv"
+  adapter_warmup_steps: 100
+  adapter_max_steps: 800
+  adapter_checkpoint_interval: 5
+  adapter_simulation_steps: 20
+  adapter_target_modules: "all-linear"
+  initial_supervised_samples: 50
+  active_learning_batch: 20
+
+# 备选：切换到 9B 时把 module_b_config.preset 改为 qwen3_5_9b 并覆盖必要字段；
+# 9B 建议 24G+ 单卡 + QLoRA(4bit) + grad checkpointing。
+# 示例覆盖（取消注释并合并到 module_b_config）：
+#   preset: "qwen3_5_9b"
+#   model_name: "Qwen/Qwen3.5-9B"
+#   adapter_use_4bit: true
+#   adapter_gradient_checkpointing: true
+#   adapter_batch_size: 2
+#   adapter_grad_accum_steps: 8
+#   adapter_lr: 0.00015
+
+module_c_config:
+  mode: "conditioned_fragment_scaffold"
+  target_candidates: 120
+  max_sequence_length: 96
+  diffusion_steps: 20
+  beta_start: 0.02
+  beta_end: 0.25
+  max_sampling_attempts: 6000
+  condition:
+    enabled: true
+    # aggregate: summarize the labeled JSONL into common head/linker/tail targets.
+    # first: use the first labeled condition; explicit: use explicit_condition below.
+    strategy: "aggregate"
+    supervised_data_path: "data/labeled/text_condition_pairs.jsonl"
+    max_samples: 120
+    # Heuristic CFG scale for the scaffold mode. The real model will reuse the
+    # same field for classifier-free guidance during sampling.
+    cfg_scale: 1.5
+    quality_threshold: 0.35
+    # explicit_condition:
+    #   head_group: ["ionizable_amine"]
+    #   linker: ["ester"]
+    #   tail_length: "C16-C18"
+  rdkit:
+    enabled: true
+    # Canonicalizing all 49k training SMILES is still lightweight on a normal
+    # workstation, but this limit keeps quick experiments bounded.
+    max_training_canonicalization: 50000
+  # Real training options (set real_training: true to enable)
+  real_training: false
+  num_epochs: 10
+  batch_size: 32
+  learning_rate: 0.001
+  device: "auto"
+
+module_f_config:
+  uncertainty_threshold: 0.5
+  candidate_pool_size: 100
+  feedback_interval: 10

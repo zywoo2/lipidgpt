@@ -1,0 +1,54 @@
+flowchart LR
+    %% AGILE prediction data flow (landscape version)
+
+    subgraph S1[Data Sources]
+        A1[Candidate CSV\nSMILES]
+        A2[Generated CSV\nnew candidates]
+        A3[Finetuned checkpoint\nmodel.pth]
+    end
+
+    subgraph S2[Input Standardization]
+        B1[Read CSV\nand pick smiles column]
+        B2[If missing column\nwrite tmp_smiles.csv]
+    end
+
+    subgraph S3[Molecule Graph Build]
+        C1[RDKit parse\nSMILES]
+        C2[Atom features\natomic no. + chirality]
+        C3[Bond features\ntype + direction]
+        C4[Build PyG Data\nx + edge_index + edge_attr]
+    end
+
+    subgraph S4[AGILE Inference]
+        D1[Load finetuned\nAGILE model]
+        D2[Move to\nCPU / GPU]
+        D3[Forward pass\nper molecule]
+        D4[Get pred_score\nregression output]
+    end
+
+    subgraph S5[Outputs]
+        E1[scores.csv]
+        E2[Columns\nsmiles, pred_score]
+        E3[Rank + Top-K]
+        E4[Downstream\nvalidation / optimization]
+    end
+
+    A1 --> B1
+    A2 --> B1
+    B1 --> B2
+    B2 --> C1
+    C1 --> C2
+    C1 --> C3
+    C2 --> C4
+    C3 --> C4
+    A3 --> D1
+    C4 --> D3
+    D1 --> D2 --> D3 --> D4 --> E1 --> E2 --> E3 --> E4
+
+    classDef src fill:#E8F3FF,stroke:#2E6FA3,stroke-width:1.2px,color:#0E2A3F
+    classDef proc fill:#EEF9F0,stroke:#2D7A46,stroke-width:1.2px,color:#143B22
+    classDef out fill:#FFF4E5,stroke:#B06A1F,stroke-width:1.2px,color:#4A2B08
+
+    class A1,A2,A3 src
+    class B1,B2,C1,C2,C3,C4,D1,D2,D3,D4 proc
+    class E1,E2,E3,E4 out

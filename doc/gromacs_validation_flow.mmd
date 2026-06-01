@@ -1,0 +1,19 @@
+flowchart LR
+    %% LipidGPT - GROMACS validation chain (updated with new architecture)
+
+    A[候选输入\n模块C生成候选分子\nSMILES/3D构象]
+    B[模块D-1：AGILE筛选与决策\n规则+预测筛选\n多目标评分与Top-N]
+    C[模块D-2：MD模拟验证\n体系构建 + 能量最小化\nNVT/NPT平衡 + 生产模拟]
+    D[验证指标输出\n稳定性/相互作用/膜适配性\n形成高置信候选]
+    E[模块E：反馈闭环\n实验结果回流\n更新条件与筛选策略]
+
+    A --> B --> C --> D --> E
+    E -.反馈更新.-> B
+
+    classDef gen fill:#E8F3FF,stroke:#2E6FA3,stroke-width:1.2px,color:#0E2A3F
+    classDef proc fill:#EEF9F0,stroke:#2D7A46,stroke-width:1.2px,color:#143B22
+    classDef out fill:#FFF4E5,stroke:#B06A1F,stroke-width:1.2px,color:#4A2B08
+
+    class A gen
+    class B,C,D proc
+    class E out

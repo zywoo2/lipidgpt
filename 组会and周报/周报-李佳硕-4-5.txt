@@ -1,0 +1,65 @@
+本周工作进展
+
+进展一
+继续补充训练数据集并完成统计
+- 扩展标注数据生成流程（paper + standard lipid + pubchem bootstrap）
+  * 训练标注集从 30 条提升到 80 条
+  * 输出文件: data/labeled/text_condition_pairs.jsonl
+  * 输出报告: data/processed/paper_label_report.json
+- 本周数据分布（80 条）
+  * standard_lipid_library: 4
+  * literature_insight: 3
+  * pubchem_bootstrap: 9
+  * paper_derived_rule: 8
+  * auto_balanced_expansion: 56
+
+进展二
+适配器骨架升级为可执行训练模拟
+- 升级 src/condition_encoder/adapter_trainer.py
+  * 从单 checkpoint 扩展到多 checkpoint 产物
+  * 增加 metrics_trace.json 和 metrics_summary
+  * 训练状态由 initialized 升级为 scaffold_simulation_completed
+- 模块 B 接入后产物规范
+  * 目录: data/generated/condition_encoder_adapter/<run_id>/
+  * 文件: adapter_manifest.json / training_state.json / checkpoint-xxxx/adapter_config.json / logs/train.log
+- 最新运行统计
+  * simulation_steps: 20
+  * checkpoint_interval: 5
+  * checkpoint_paths: 5
+  * relative_improvement: 0.8076
+
+进展三
+提升结构字段覆盖率（重点：standard_lipid + pubchem_bootstrap）
+- 增强结构解析逻辑
+  * 名称解析失败时，新增按 InChIKey 二次回查 SMILES
+  * 统一兼容 CanonicalSMILES / IsomericSMILES / SMILES / ConnectivitySMILES
+- 覆盖率结果（最新）
+  * 全量 80 条: inchi_key 覆盖 40，smiles_reference 覆盖 40
+  * standard_lipid_library (4 条): inchi_key 3，smiles_reference 3
+  * pubchem_bootstrap (9 条): inchi_key 9，smiles_reference 9
+
+进展四
+流水线与测试验证
+- 主流程验证
+  * Step B: supervised=80, unsupervised=49560
+  * adapter_training=on
+- 测试验证
+  * pytest 全量通过: 13/13
+
+下一步计划
+
+计划一
+继续提升标准脂质结构覆盖
+- 优先补齐剩余 1 条标准脂质（P1）的结构映射
+- 形成 curated 映射表，确保 standard_lipid_library 达到 4/4 结构字段覆盖
+
+计划二
+推进适配器从模拟训练到真实训练
+- 接入 peft/transformers 训练循环
+- 保留现有目录与 checkpoint 规范，兼容真实 loss/metric 记录
+
+计划三
+增强监督数据质量
+- 对 pubchem_bootstrap 样本做抽样质检
+- 优先筛出含明确结构字段（InChIKey + SMILES）的高质量训练子集
+
